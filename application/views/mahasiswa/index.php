@@ -2,263 +2,384 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Management</title>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Mahasiswa</title>
 
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap4.min.css">
+
+    
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
-}
-
-body {
-    background: #0b1120;
-    color: #e5eaf5;
-    min-height: 100vh;
-    padding: 45px 20px;
-}
-
-.container {
-    max-width: 850px;
-    margin: auto;
-}
-
-.header {
-    background: #151f33;
-    border: 1px solid #263752;
-    padding: 35px;
-    border-radius: 18px;
-    margin-bottom: 25px;
-}
-
-.header span {
-    color: #38bdf8;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.header h1 {
-    font-size: 30px;
-    margin: 12px 0 8px;
-}
-
-.header p {
-    color: #94a3b8;
-    font-size: 14px;
-}
-
-.card {
-    background: #151f33;
-    border: 1px solid #263752;
-    padding: 28px;
-    border-radius: 16px;
-    margin-bottom: 22px;
-}
-
-.card h2 {
-    font-size: 19px;
-    margin-bottom: 8px;
-}
-
-.subtitle {
-    color: #94a3b8;
-    font-size: 13px;
-    margin-bottom: 22px;
-}
-
-.search {
-    display: flex;
-    gap: 12px;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    background: #0b1528;
-    border: 1px solid #33445f;
-    color: #fff;
-    border-radius: 9px;
-    outline: none;
-    font-size: 14px;
-    margin-bottom: 18px;
-}
-
-input:focus {
-    border-color: #38bdf8;
-    box-shadow: 0 0 0 3px rgba(56,189,248,.12);
-}
-
-input::placeholder {
-    color: #64748b;
-}
-
-.search input {
-    margin-bottom: 0;
-}
-
-.form-group label {
-    display: block;
-    font-size: 13px;
-    color: #cbd5e1;
-    margin-bottom: 8px;
-}
-
-button {
-    background: #0284c7;
-    color: white;
-    border: none;
-    padding: 13px 22px;
-    border-radius: 9px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: .2s;
-    white-space: nowrap;
-}
-
-button:hover {
-    background: #0ea5e9;
-    transform: translateY(-1px);
-}
-
-#formUpdate {
-    display: none;
-}
-
-#pesan {
-    margin-top: 18px;
-    font-size: 14px;
-    color: #38bdf8;
-    font-weight: 600;
-}
-
-.footer {
-    text-align: center;
-    color: #64748b;
-    font-size: 12px;
-    margin-top: 30px;
-}
-
-@media(max-width: 550px) {
-    .search {
-        flex-direction: column;
+    body {
+        background: #18251F;
+        color: #F0E8D9;
+        font-family: Arial, sans-serif;
+        padding: 35px;
     }
-    .header {
-        padding: 25px;
+
+    .container-box {
+        background: #21352B;
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
     }
-}
+
+    h3 {
+        color: #F0E8D9;
+        font-weight: bold;
+    }
+
+    .subtitle {
+        color: #C4C9BD;
+        margin-bottom: 25px;
+    }
+
+    .btn-primary {
+        background: #28513C;
+        border-color: #28513C;
+        color: #F0E8D9;
+    }
+
+    .btn-primary:hover {
+        background: #35694D;
+        border-color: #35694D;
+    }
+
+    .btn-warning {
+        background: #E2C9A0;
+        border-color: #E2C9A0;
+        color: #18251F;
+    }
+
+    .btn-danger {
+        background: #A83242;
+        border-color: #A83242;
+    }
+
+    table {
+        color: #F0E8D9 !important;
+    }
+
+    table thead {
+        background: #28513C;
+        color: #E2C9A0;
+    }
+
+    .table td, .table th {
+        border-color: #46594D !important;
+        vertical-align: middle;
+    }
+
+    .modal-content {
+        background: #21352B;
+        color: #F0E8D9;
+        border: 1px solid #526657;
+    }
+
+    .modal-header, .modal-footer {
+        border-color: #526657;
+    }
+
+    .form-control {
+        background: #18251F;
+        color: #F0E8D9;
+        border: 1px solid #526657;
+    }
+
+    .form-control:focus {
+        background: #18251F;
+        color: #F0E8D9;
+        border-color: #E2C9A0;
+        box-shadow: none;
+    }
+
+    label {
+        color: #E2C9A0;
+    }
+
+    .close {
+        color: #F0E8D9;
+    }
+
+    .dataTables_wrapper {
+        color: #F0E8D9;
+    }
+
+    .dataTables_wrapper input,
+    .dataTables_wrapper select {
+        background: #18251F;
+        color: #F0E8D9;
+        border: 1px solid #526657;
+        border-radius: 5px;
+        padding: 5px;
+    }
+
+    .page-link {
+        background: #28513C;
+        border-color: #46594D;
+        color: #F0E8D9;
+    }
+
+    .page-item.active .page-link {
+        background: #A83242;
+        border-color: #A83242;
+        color: white;
+    }
+
+    .page-link:hover {
+        background: #35694D;
+        color: white;
+    }
 </style>
+
 </head>
 
 <body>
+
 <div class="container">
+    <div class="container-box">
 
-    <div class="header">
-        <span>STUDENT PORTAL</span>
-        <h1>Student Management</h1>
-        <p>Search, manage, and update student information.</p>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3>Student Management</h3>
+                <p class="subtitle mb-0">Kelola data mahasiswa dengan mudah.</p>
+            </div>
+
+            <button class="btn btn-primary" onclick="tambahData()">
+                + Tambah Mahasiswa
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table id="tabelMahasiswa" class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>NIM</th>
+                        <th>Nama</th>
+                        <th>Email</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+
     </div>
+</div>
 
-    <div class="card">
-        <h2>Search Student</h2>
-        <p class="subtitle">Masukkan ID mahasiswa untuk menemukan data.</p>
+<!-- Modal Tambah dan Edit -->
+<div class="modal fade" id="modalMahasiswa" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
 
-        <div class="search">
-            <input type="number" id="id" placeholder="Masukkan ID mahasiswa">
-            <button type="button" id="cari">Cari Data</button>
+            <div class="modal-header">
+                <h5 class="modal-title" id="judulModal">Tambah Mahasiswa</h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form id="formMahasiswa">
+                    <input type="hidden" name="id" id="id">
+
+                    <div class="form-group">
+                        <label>NIM</label>
+                        <input type="text" name="nim" id="nim"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nama</label>
+                        <input type="text" name="nama" id="nama"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" id="email"
+                               class="form-control" required>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-dismiss="modal">
+                    Batal
+                </button>
+                <button class="btn btn-primary" id="btnSimpan">
+                    Simpan
+                </button>
+            </div>
+
         </div>
     </div>
-
-    <div class="card" id="formUpdate">
-        <h2>Edit Student Data</h2>
-        <p class="subtitle">Perbarui informasi mahasiswa di bawah ini.</p>
-
-        <form id="formEdit">
-            <input type="hidden" id="id_update" name="id">
-
-            <div class="form-group">
-                <label>NIM</label>
-                <input type="text" id="nim" name="nim" required>
-            </div>
-
-            <div class="form-group">
-                <label>Nama Mahasiswa</label>
-                <input type="text" id="nama" name="nama" required>
-            </div>
-
-            <div class="form-group">
-                <label>Email</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-
-            <button type="submit">Simpan Perubahan</button>
-        </form>
-
-        <div id="pesan"></div>
-    </div>
-
-    <div class="footer">
-        © 2026 Student Management | CodeIgniter 3 + AJAX
-    </div>
-
 </div>
+
+<!-- Modal Hapus -->
+<div class="modal fade" id="modalHapus" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Hapus Data</h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                Apakah kamu yakin ingin menghapus data mahasiswa ini?
+                <input type="hidden" id="idHapus">
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-dismiss="modal">
+                    Batal
+                </button>
+                <button class="btn btn-danger" id="btnHapus">
+                    Ya, Hapus
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- jQuery dan Bootstrap -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- DataTables -->
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap4.min.js"></script>
 
 <script>
 $(document).ready(function() {
 
-    $('#cari').click(function() {
-        let id = $('#id').val();
-
-        if (id == '') {
-            alert('Masukkan ID mahasiswa!');
-            return;
-        }
-
-        $.ajax({
-            url: "http://localhost/ajax_mahasiswa/index.php/mahasiswa/get_mahasiswa/" + id,
-            type: "GET",
-            dataType: "json",
-
-            success: function(data) {
-                if (data && data.id) {
-                    $('#id_update').val(data.id);
-                    $('#nim').val(data.nim);
-                    $('#nama').val(data.nama);
-                    $('#email').val(data.email);
-
-                    $('#formUpdate').slideDown();
-                    $('#pesan').html('');
-                } else {
-                    $('#formUpdate').hide();
-                    alert('Data tidak ditemukan!');
+    // READ: Menampilkan data menggunakan DataTables
+    let tabel = $('#tabelMahasiswa').DataTable({
+        ajax: {
+            url: '<?= site_url("mahasiswa/get_data") ?>',
+            type: 'GET',
+            dataSrc: 'data'
+        },
+        columns: [
+            {
+                data: null,
+                render: function(data, type, row, meta) {
+                    return meta.row + 1;
                 }
             },
+            { data: 'nim' },
+            { data: 'nama' },
+            { data: 'email' },
+            {
+                data: 'id',
+                orderable: false,
+                searchable: false,
+                render: function(data) {
+                    return `
+                        <button class="btn btn-sm btn-warning"
+                            onclick="editData(${data})">Edit</button>
 
-            error: function(xhr) {
-                alert('Gagal mengambil data: ' + xhr.status);
+                        <button class="btn btn-sm btn-danger"
+                            onclick="hapusData(${data})">Hapus</button>
+                    `;
+                }
+            }
+        ]
+    });
+
+    // CREATE: Menambahkan data
+    window.tambahData = function() {
+        $('#formMahasiswa')[0].reset();
+        $('#id').val('');
+        $('#judulModal').text('Tambah Mahasiswa');
+        $('#modalMahasiswa').modal('show');
+    };
+
+    // UPDATE: Mengambil data berdasarkan ID
+    window.editData = function(id) {
+        $.ajax({
+            url: '<?= site_url("mahasiswa/get_mahasiswa/") ?>' + id,
+            type: 'GET',
+            dataType: 'json',
+            success: function(data) {
+                if (!data) {
+                    alert('Data tidak ditemukan!');
+                    return;
+                }
+
+                $('#id').val(data.id);
+                $('#nim').val(data.nim);
+                $('#nama').val(data.nama);
+                $('#email').val(data.email);
+
+                $('#judulModal').text('Edit Mahasiswa');
+                $('#modalMahasiswa').modal('show');
+            },
+            error: function() {
+                alert('Gagal mengambil data mahasiswa.');
+            }
+        });
+    };
+
+    // Simpan data baru atau perubahan
+    $('#btnSimpan').click(function() {
+        let id = $('#id').val();
+        let url = id
+            ? '<?= site_url("mahasiswa/update") ?>'
+            : '<?= site_url("mahasiswa/create") ?>';
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: $('#formMahasiswa').serialize(),
+            dataType: 'json',
+            success: function(response) {
+                alert(response.pesan);
+
+                if (response.status) {
+                    $('#modalMahasiswa').modal('hide');
+                    tabel.ajax.reload(null, false);
+                }
+            },
+            error: function() {
+                alert('Terjadi kesalahan saat menyimpan data.');
             }
         });
     });
 
-    $('#formEdit').submit(function(e) {
-        e.preventDefault();
+    // DELETE: Menampilkan konfirmasi hapus
+    window.hapusData = function(id) {
+        $('#idHapus').val(id);
+        $('#modalHapus').modal('show');
+    };
 
+    // Menghapus data
+    $('#btnHapus').click(function() {
         $.ajax({
-            url: "http://localhost/ajax_mahasiswa/index.php/mahasiswa/update",
-            type: "POST",
-            data: $(this).serialize(),
-            dataType: "json",
-
-            success: function(response) {
-                $('#pesan').text(response.pesan);
+            url: '<?= site_url("mahasiswa/delete") ?>',
+            type: 'POST',
+            data: {
+                id: $('#idHapus').val()
             },
+            dataType: 'json',
+            success: function(response) {
+                alert(response.pesan);
 
-            error: function(xhr) {
-                alert('Gagal update: ' + xhr.status);
+                if (response.status) {
+                    $('#modalHapus').modal('hide');
+                    tabel.ajax.reload(null, false);
+                }
+            },
+            error: function() {
+                alert('Gagal menghapus data.');
             }
         });
     });
